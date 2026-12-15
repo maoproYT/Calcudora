@@ -12,6 +12,7 @@ class Pantalla():
                          ]
         self.respuesta = 0
         self.historial = []
+
     def mensaje_de_bienvenidida(self):
         print("Bienvenido a la calculadora final")
 
@@ -38,29 +39,21 @@ class Pantalla():
     def resultados(self,numero1,numero2):
 
         if self.respuesta == 1:
-            print(operacion.Sumando(numero1, numero2))
             resultado = operacion.Sumando(numero1, numero2)
-            self.historial.append(f"{numero1} + {numero2} = {resultado}")
-            print(resultado)
-
+            simbolo = "+"
         elif self.respuesta == 2:
-            print(operacion.Restando(numero1, numero2))
             resultado = operacion.Restando(numero1, numero2)
-            self.historial.append(f"{numero1} - {numero2} = {resultado}")
-            print(resultado)
-
-
+            simbolo = "-"
         elif self.respuesta == 3:
-            print(operacion.Multiplicar(numero1, numero2))
             resultado = operacion.Multiplicar(numero1, numero2)
-            self.historial.append(f"{numero1} * {numero2} = {resultado}")
-            print(resultado)
-
+            simbolo = "*"
         elif self.respuesta == 4:
-            print(operacion.dividir(numero1, numero2))
             resultado = operacion.dividir(numero1, numero2)
-            self.historial.append(f"{numero1} / {numero2} = {resultado}")
-            print(resultado)
+            simbolo = "/"
+
+        if resultado is not None:
+            self.historial.append(f"{numero1} {simbolo} {numero2} = {resultado}")
+            print(f"El resultado es: {resultado}")
 
 
     def mostrar_historial(self):
