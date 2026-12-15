@@ -10,7 +10,7 @@ class Pantalla():
 
     def mensaje_funciones(self):
         #para evitar escribirlos y dar las opciones en una tupla directamente
-        print("Estas son las opciones que tienes/n")
+        print("Estas son las opciones que tienes\n")
         for i, opciones in enumerate(self.opciones):
             print(f" {i+1}. {opciones}")
 
@@ -19,8 +19,8 @@ class Pantalla():
         print(f"escogiste la opción  {respuesta}")
 
     def perdir_numeros(self):
-        numero1 = int(input("digita el primer número que piensas utilizar"))
-        numero2 = int(input("digita el segundo número que piensas usar"))
+        numero1 = int(input("digita el primer número que piensas utilizar:"))
+        numero2 = int(input("digita el segundo número que piensas usar:"))
         return numero1, numero2
 
     def resultados(self,numero1,numero2):
