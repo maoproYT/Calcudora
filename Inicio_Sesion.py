@@ -13,11 +13,11 @@ while True:
         print("Eso no es un número, eres como down.")
         continue
 
-    if Respuesta < 1 or Respuesta > 5:
-        print("Opción no válida, elige entre 1 y 5.")
+    if Respuesta < 1 or Respuesta > 6:
+        print("Opción no válida, elige entre 1 y 6.")
         continue
 
-    if Respuesta == 5:
+    if Respuesta == 6:
         print("Se cerrará la aplicación en breve...")
         break
     
@@ -27,6 +27,8 @@ while True:
     numero1,numero2 = pantallita.perdir_numeros()
 
     pantallita.resultados(numero1,numero2)
+    pantallita.historial =  pantallita.resultados(numero1,numero2)
+
 
 
 
