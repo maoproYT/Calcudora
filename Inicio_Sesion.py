@@ -1,21 +1,32 @@
 from Mensajes import Pantalla
 
 pantallita = Pantalla()
-Respuesta = 0
+
 
 pantallita.mensaje_de_bienvenidida()
-pantallita.mensaje_funciones()
-Respuesta = int(input("digita la opción que piensas utilizar:")) 
-while Respuesta <1 or Respuesta >5:
-    print(f"Se nota que eres down, como vas a escribir {Respuesta}")
+
+while True:
     pantallita.mensaje_funciones()
-    Respuesta = int(input("digita la opción que piensas utilizar:")) 
+    try:
+        Respuesta = int(input("Digita la opción que piensas utilizar: "))
+    except ValueError:
+        print("Eso no es un número, intenta de nuevo.")
+        continue
 
-pantallita.salida(Respuesta)
+    if Respuesta < 1 or Respuesta > 5:
+        print("Opción no válida, elige entre 1 y 5.")
+        continue
 
-numero1,numero2 = pantallita.perdir_numeros()
+    if Respuesta == 5:
+        print("Se cerrará la aplicación en breve...")
+        break
+    
+    pantallita.respuesta = Respuesta
+    pantallita.salida(Respuesta)
 
-pantallita.resultados(numero1,numero2)
+    numero1,numero2 = pantallita.perdir_numeros()
+
+    pantallita.resultados(numero1,numero2)
 
 
 

@@ -3,7 +3,12 @@ operacion =  Operando()
 class Pantalla():
     def __init__(self):
         #simplificar mensajes
-        self.opciones = ["Sumar","Restar","Multiplicar","Dividir","Salir"]
+        self.opciones = ["Sumar",
+                         "Restar",
+                         "Multiplicar",
+                         "Dividir",
+                         "Salir"
+                         ]
         self.respuesta = 0
     def mensaje_de_bienvenidida(self):
         print("Bienvenido a la calculadora final")
@@ -19,23 +24,32 @@ class Pantalla():
         print(f"escogiste la opción  {respuesta}")
 
     def perdir_numeros(self):
-        numero1 = int(input("digita el primer número que piensas utilizar:"))
-        numero2 = int(input("digita el segundo número que piensas usar:"))
-        return numero1, numero2
+        while True:
+            try:
+                numero1 = float(input("Digita el primer número: "))
+                numero2 = float(input("Digita el segundo número: "))
+                return numero1, numero2
+            except ValueError:
+                print("Debes escribir números válidos, intenta de nuevo.")
+
 
     def resultados(self,numero1,numero2):
-        while self.respuesta <1 or self.respuesta >4:
-            if self.respuesta ==1:
-                operacion.Sumando(numero1, numero2)
-            elif self.respuesta ==2:
-                operacion.Restando(numero1,numero2)
-            elif self.respuesta ==3:
-                operacion.Multiplicar(numero1,numero2)
-            elif self.respuesta ==4:
-                operacion.dividir(numero1,numero2)
-            elif self.respuesta ==5:
-                print("Se cerrará la aplicación en breve...")
-                break   
+
+        if self.respuesta == 1:
+            print(operacion.Sumando(numero1, numero2))
+
+        elif self.respuesta == 2:
+            print(operacion.Restando(numero1, numero2))
+
+        elif self.respuesta == 3:
+            print(operacion.Multiplicar(numero1, numero2))
+
+        elif self.respuesta == 4:
+            print(operacion.dividir(numero1, numero2))
+
+        else:
+            print("Esa opción no está permitida.")
+                
             
 
     
