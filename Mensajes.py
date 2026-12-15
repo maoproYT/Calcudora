@@ -47,8 +47,7 @@ class Pantalla():
         elif self.respuesta == 4:
             print(operacion.dividir(numero1, numero2))
 
-        else:
-            print("Esa opción no está permitida.")
+        
                 
             
 

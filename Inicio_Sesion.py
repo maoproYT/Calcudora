@@ -8,9 +8,9 @@ pantallita.mensaje_de_bienvenidida()
 while True:
     pantallita.mensaje_funciones()
     try:
-        Respuesta = int(input("Digita la opción que piensas utilizar: "))
+        Respuesta = int(input("Digita la opción que escoges: "))
     except ValueError:
-        print("Eso no es un número, intenta de nuevo.")
+        print("Eso no es un número, eres como down.")
         continue
 
     if Respuesta < 1 or Respuesta > 5:
